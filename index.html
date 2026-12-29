@@ -6,7 +6,7 @@
     <title>GrammarFix - AI Writing Assistant</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="light-mode">
+<body>
     <header>
         <div class="container header-content">
             <div class="logo-area">
@@ -23,12 +23,9 @@
                 <button id="checkBtn" class="btn-primary">Check Text</button>
                 <button id="clearBtn" class="btn-secondary">Clear</button>
                 <button id="copyInputBtn" class="btn-secondary">Copy</button>
-                <select id="languageSelect" class="select-input">
+                <select id="languageSelect" aria-label="English variety" class="select-input">
                     <option value="en-US">English (US)</option>
                     <option value="en-GB">English (UK)</option>
-                    <option value="es">Spanish</option>
-                    <option value="fr">French</option>
-                    <option value="de">German</option>
                 </select>
                 <label class="auto-check-label">
                     <input type="checkbox" id="autoCheck"> Auto-check
@@ -38,15 +35,18 @@
 
             <div class="editor-wrapper">
                 <textarea 
-                    id="textInput" 
+                    id="textInput"
+                    aria-label="Text to check"
                     placeholder="Start typing or paste your text here..."
                     spellcheck="false"
                 ></textarea>
             </div>
 
+            <p id="statusMessage" class="status-message" role="status"></p>
+
             <div id="results" class="results-section" style="display: none;">
                 <h3>Grammar & Spelling Suggestions</h3>
-                <p class="instruction-text">Click a suggestion to apply it to the final text.</p>
+                <p class="instruction-text">Pick a suggestion for each issue, or keep your original wording.</p>
                 <div id="suggestionsList"></div>
             </div>
 
@@ -71,17 +71,21 @@
                     <span class="stat-label">Reading Time</span>
                     <span class="stat-value" id="readTime">0 min</span>
                 </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);">
+                <div class="stat-card stat-vocab">
                     <span class="stat-label">Vocab Score</span>
                     <span class="stat-value" id="vocabScore">0%</span>
                 </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);">
+                <div class="stat-card stat-readability">
                     <span class="stat-label">Readability</span>
                     <span class="stat-value" id="readabilityScore">0</span>
                 </div>
             </div>
         </div>
     </main>
+
+    <footer class="container">
+        <p>Checks by <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>, synonyms by <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener">Datamuse</a>. Your text is sent to LanguageTool when you check it, and repeated words are sent to Datamuse.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
